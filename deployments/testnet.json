@@ -1,0 +1,8 @@
+{
+  "network": "testnet",
+  "contractId": "CAW6ZZC5HC3NFERJLEP73AXF3NECTYD5SQTYEV6B2QN3WJVCD54DGX2T",
+  "wasmHash": "82a044488e2f239390d5fc66ac363c4a76b7ea30b7a0e828e0a12a785d07fecd",
+  "uploadTx": "27e7e900feeb2b4f6d534e3b021dbd127f67bfcc223d3e26fbb3436f22553e45",
+  "createTx": "5e83060c42a5992450ed24e3ca5a579b7ab426d3c784e28b38a06ec43598a86b",
+  "deployedAt": "2026-12-26T02:03:55.759Z"
+}

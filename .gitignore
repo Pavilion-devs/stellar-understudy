@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.understudy/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+.tools/
+understudy-report/
