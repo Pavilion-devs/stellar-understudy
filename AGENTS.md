@@ -17,7 +17,7 @@ Run them from the top folder. `npm run demo` also installs everything the first 
 | `npm run website` | Serves the website and the docs while you change them. |
 | `npm run docs` | Writes `packages/understudy/DOCS.md` again from the website’s words. |
 
-For one test file, run `npm run build`, go to `packages/understudy` and run `npx playwright test grading`. For the types of the website or the guestbook, run `npm run build --workspace website` or `--workspace guestbook`.
+`npm run build` builds the package, and the rest of the repository uses what it makes. After that, you can run one test file with `npx playwright test grading` in `packages/understudy`, and check the types of the website or the guestbook with `npm run build --workspace website` or `--workspace guestbook`.
 
 ## Where things are
 
