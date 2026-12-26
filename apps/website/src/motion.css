@@ -1,0 +1,176 @@
+/* Everything that moves by itself. Whoever asked their computer for less motion gets none of it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto; /* from page to page, the header stays and the rest fades over */
+  }
+  .top {
+    view-transition-name: top;
+  }
+
+  /* --- The page arrives: the headline, the cards, then “No” lands and gets sewn to its card --- */
+
+  .word {
+    display: inline-block;
+    animation: rise 0.55s var(--ease) calc(var(--nth) * 45ms) backwards;
+  }
+  .pitch {
+    animation: rise 0.55s var(--ease) 0.32s backwards;
+  }
+  .ticket {
+    animation: come-out 0.6s var(--ease) calc(0.3s + var(--nth) * 55ms) backwards;
+  }
+  .no {
+    animation: land 0.3s cubic-bezier(0.5, 0, 0.3, 1) 0.95s backwards;
+  }
+  .purse {
+    animation: feel-it 0.26s ease-out 1.2s;
+  }
+  .thread .needle {
+    animation: sew 0.55s ease-in-out 1.25s backwards;
+  }
+  .ticket[data-play="3"] {
+    animation: come-out 0.6s var(--ease) 0.41s backwards, get-picked 0.32s var(--ease) 1.7s backwards;
+  }
+  .ticket[data-play="3"] span {
+    animation: light-up 0.2s 1.8s backwards;
+  }
+  .fresh .ticket[data-play="3"] {
+    --wait: 1.9s; /* its drawing starts once the card is up */
+  }
+
+  /* --- A card that is picked, or pointed at, acts out what is drawn on it. Once. --- */
+
+  .ticket:is([aria-pressed="true"], :hover) svg :is(.stamp, .sum, .dot, .refuse, .yes, .other, .main, .arrow, .newcomer) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: 0.4s var(--ease) var(--wait, 0s) both;
+  }
+  .ticket:is([aria-pressed="true"], :hover) svg .ink {
+    animation: draw 0.5s ease-in-out var(--wait, 0s) both;
+  }
+  .ticket:is([aria-pressed="true"], :hover) svg .strike {
+    animation: draw 0.18s ease-in calc(var(--wait, 0s) + 0.55s) both;
+  }
+  .ticket:is([aria-pressed="true"], :hover) svg {
+    & .stamp { animation-name: land-small; }
+    & .refuse { animation-name: press; }
+    & .yes { animation: fade-back 0.4s calc(var(--wait, 0s) + 0.15s) both; }
+    & .main { animation-name: slide-over; }
+    & .dot { animation: blink 0.5s calc(var(--wait, 0s) + var(--nth) * 0.16s) 2 both; }
+    & .sum { animation-name: drop-in; }
+    & .arrow { animation-name: step-right; }
+    & .newcomer { animation: land-small 0.35s var(--ease) calc(var(--wait, 0s) + 0.2s) both; }
+  }
+
+  .verdict :is(.pass, .fail) {
+    animation: land-small 0.28s var(--ease);
+  }
+  .strap i {
+    transition: scale 0.15s;
+  }
+  .strap:active i {
+    scale: 0.9;
+  }
+
+  /* --- Further down, cards come out of their wallets when someone gets there --- */
+
+  .wallets .inside, .scene .inside, .paper {
+    transition: transform 0.6s var(--ease);
+  }
+  .wallets li:nth-child(2) .inside {
+    transition-delay: 0.12s;
+  }
+  .wallets li:nth-child(3) .inside {
+    transition-delay: 0.24s;
+  }
+  .paper.above {
+    transition-delay: 0.1s;
+  }
+  .tucked .inside {
+    transform: translateY(58px);
+  }
+  .tucked .paper {
+    transform: translateY(116px);
+  }
+  .crowd.tucked .slip {
+    transform: translateY(21px);
+  }
+
+  /* --- Clouds are far away, so they pass more slowly than the page --- */
+
+  .cloud {
+    animation: blow-in 1.3s var(--ease) backwards;
+  }
+  .cloud.one, .cloud.five {
+    --from: -70px;
+  }
+  @supports (animation-timeline: scroll()) {
+    .cloud {
+      animation: blow-in 1.3s var(--ease) backwards, stay-behind linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 1200px;
+    }
+    .cloud:is(.four, .five) {
+      animation: float-up linear both;
+      animation-timeline: view();
+      animation-range: normal;
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.3em); }
+}
+@keyframes come-out {
+  from { transform: translateY(160px); }
+}
+@keyframes get-picked {
+  from { translate: 0 var(--rise); }
+}
+@keyframes light-up {
+  from { background: transparent; }
+}
+@keyframes land {
+  from { opacity: 0; scale: 1.4; rotate: 4deg; }
+}
+@keyframes land-small {
+  from { opacity: 0; transform: scale(1.35); }
+}
+@keyframes feel-it {
+  35% { transform: translateY(5px); }
+}
+@keyframes sew {
+  from { stroke-dashoffset: 1.01; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1.01; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes press {
+  45% { transform: scale(0.86); }
+}
+@keyframes fade-back {
+  to { opacity: 0.35; }
+}
+@keyframes slide-over {
+  from { transform: translateX(-34px); }
+}
+@keyframes blink {
+  40% { opacity: 0.2; }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-16px); }
+}
+@keyframes step-right {
+  from { opacity: 0; transform: translateX(-12px); }
+}
+@keyframes blow-in {
+  from { opacity: 0; transform: translateX(var(--from, 70px)); }
+}
+@keyframes stay-behind {
+  to { translate: 0 90px; }
+}
+@keyframes float-up {
+  from { translate: 0 50px; }
+  to { translate: 0 -50px; }
+}

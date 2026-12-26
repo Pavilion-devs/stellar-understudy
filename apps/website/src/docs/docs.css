@@ -1,0 +1,383 @@
+/* The docs: one long sheet of paper that comes out of a wallet at the end of the page. */
+.docs {
+  --paper-edge: clamp(20px, 4.6vw, 64px);
+  --sheet-inset: clamp(20px, 3.4vw, 48px); /* the paper is narrower than its wallet */
+}
+.docs .cloud.one { /* it looks out from behind the sheet */
+  width: clamp(200px, 21vw, 310px);
+  top: 262px;
+  left: 39%;
+}
+.docs .cloud.two {
+  top: 62px;
+  right: max(-7vw, -100px);
+}
+
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  align-items: end;
+  gap: var(--s5) clamp(24px, 4vw, 64px);
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(48px, 5.6vw, 80px) calc(clamp(12px, 2.4vw, 40px) + var(--sheet-inset)) 0 calc(clamp(12px, 2.4vw, 40px) + 16px);
+}
+.intro h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+}
+.intro .go {
+  margin-top: var(--s4);
+}
+
+.desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 0 clamp(24px, 3vw, 48px);
+  max-width: 1360px;
+  margin: clamp(40px, 4.4vw, 60px) auto 0;
+  padding: 0 clamp(12px, 2.4vw, 40px);
+}
+.desk::before { /* the back of the wallet */
+  content: "";
+  position: absolute;
+  bottom: 60px;
+  left: clamp(28px, 4.6vw, 72px);
+  right: clamp(28px, 4.6vw, 72px);
+  height: 250px;
+  border-radius: 48px;
+  background: #6d9fd8;
+}
+.desk .leather {
+  grid-column: 1 / -1;
+}
+
+/* --- Where you are --- */
+
+.contents {
+  position: sticky;
+  z-index: 2;
+  top: 108px;
+  align-self: start;
+  margin-bottom: 320px; /* it stops before the wallet */
+}
+.contents button {
+  display: none;
+}
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border-radius: var(--pill);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.contents a:hover {
+  background: var(--veil);
+}
+.contents a[aria-current] {
+  background: var(--surface);
+}
+
+/* --- The sheet --- */
+
+.sheet {
+  position: relative;
+  min-width: 0;
+  margin-right: var(--sheet-inset);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(72px, 7vw, 104px);
+  padding: clamp(32px, 4.6vw, 64px) var(--paper-edge) 150px;
+  border-radius: 28px 28px 0 0;
+  background: var(--paper);
+  box-shadow: 0 6px 22px rgb(30 70 120 / 0.2);
+}
+.sheet section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  scroll-margin-top: 0;
+}
+.sheet h2 {
+  margin-bottom: var(--s2);
+  font-size: clamp(1.75rem, 2.9vw, 2.4rem);
+}
+.sheet h3 {
+  font-size: 1.25rem;
+}
+.sheet > section > h3 {
+  margin-top: var(--s5);
+}
+.sheet p, .sheet dd, .sheet li {
+  max-width: 68ch;
+}
+.sheet a {
+  text-decoration-thickness: 1.5px;
+}
+.sheet :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 7px;
+  background: var(--calm);
+  font-size: 0.91em;
+}
+.sheet a code {
+  text-decoration: underline;
+}
+
+.run, .file {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  background: var(--calm);
+}
+.run {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 6px 6px 6px 22px;
+}
+.sheet .run code {
+  padding: 8px 0;
+  background: none;
+  font-size: 0.95rem;
+}
+.run code span {
+  display: inline-block; /* a long command breaks between its words, never at a dash */
+}
+.file figcaption {
+  padding: 16px 120px 0 24px;
+  font-family: "Hyperlegible Mono", ui-monospace, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.file pre {
+  overflow-x: auto;
+  padding: 12px 24px 22px;
+  border-radius: 18px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+.file i {
+  font-style: normal;
+  color: #1f5f9a;
+}
+.file em {
+  font-style: normal;
+  color: var(--text-soft);
+}
+.copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 44px;
+  min-width: 104px;
+  border-radius: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.copy:hover {
+  background: var(--surface-blue);
+}
+.file .copy {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 6px;
+}
+
+.steps {
+  display: grid;
+  gap: var(--s3);
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: var(--s4);
+}
+.steps li::before {
+  content: counter(step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.terms, .grades { /* the first column is as wide as its longest term */
+  display: grid;
+  grid-template-columns: fit-content(17.5rem) minmax(0, 1fr);
+  gap: var(--s4) var(--s5);
+}
+.terms > div, .grades > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.terms dd, .grades dd {
+  color: var(--text-soft);
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s5) clamp(24px, 3.4vw, 48px);
+  margin-bottom: var(--s5);
+  scroll-margin-top: 0;
+}
+.scene h3 {
+  margin-bottom: 4px;
+}
+.scene .helps {
+  margin-top: var(--s2);
+  color: var(--text-soft);
+}
+.scene .helps b {
+  color: var(--text);
+}
+.helps b::after {
+  content: ":";
+}
+
+.wide {
+  overflow-x: auto;
+}
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sheet :is(td, th) {
+  height: 48px;
+  padding: 0 var(--s4) 0 0;
+  text-align: left;
+  font-weight: 400;
+  overflow-wrap: normal;
+}
+.sheet thead th {
+  font-weight: 600;
+}
+.sheet tbody tr {
+  border-top: 1.5px solid var(--surface-blue);
+}
+
+/* --- Smaller windows --- */
+
+@media (max-width: 1080px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet {
+    margin-left: var(--sheet-inset);
+  }
+  .docs .cloud.one {
+    display: none;
+  }
+  .contents {
+    top: 104px;
+    margin-bottom: var(--s4);
+  }
+  .contents.folds button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: var(--far);
+    font-weight: 600;
+  }
+  .contents .ic {
+    transition: rotate 0.2s;
+  }
+  .contents [aria-expanded="true"] .ic {
+    rotate: 180deg;
+  }
+  .contents.folds ul {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: var(--far);
+  }
+  .contents.folds [aria-expanded="false"] + ul {
+    display: none;
+  }
+  .contents a[aria-current], .contents a:hover {
+    background: var(--surface-soft);
+  }
+  html {
+    scroll-padding-top: 184px;
+  }
+}
+@media (max-width: 680px) {
+  .docs {
+    --sheet-inset: 10px;
+  }
+  .sheet .copy {
+    min-width: 44px;
+  }
+  .sheet .copy span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .run {
+    padding-left: 18px;
+  }
+  .sheet .run code {
+    font-size: 0.88rem;
+  }
+  .file figcaption {
+    padding: 14px 60px 0 18px;
+  }
+  .file pre {
+    padding-inline: 18px;
+  }
+  .sheet :is(td, th) {
+    height: 56px;
+    padding: var(--s2) var(--s2) var(--s2) 0;
+    font-size: 0.94rem;
+    line-height: 1.3;
+  }
+  .sheet thead th {
+    font-size: 0.82rem;
+  }
+  .terms, .grades, .scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .terms > div, .grades > div {
+    row-gap: 4px;
+  }
+  .scene {
+    justify-items: start;
+    gap: var(--s3);
+    margin-bottom: var(--s6);
+  }
+  .scene .drawing {
+    width: 176px;
+    margin-left: -14px; /* the picture has room for its shadow on this side */
+  }
+}

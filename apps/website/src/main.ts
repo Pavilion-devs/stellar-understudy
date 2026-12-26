@@ -1,10 +1,9 @@
 import { html, type Html } from "../../../packages/understudy/ui/html.js";
 import { chip } from "../../../packages/understudy/ui/parts.js";
+import { all, calm, comeOut, one } from "./everywhere.js";
 import type { Step, Version } from "./house.js";
 import verdicts from "./verdicts.json";
 
-const one = <T extends Element = HTMLElement>(selector: string, inside: ParentNode = document) => inside.querySelector<T>(selector)!;
-const all = <T extends Element = HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
 
 // --- The two guestbooks ---
 
@@ -72,11 +71,15 @@ function load(version: Version, play?: number): void {
 }
 
 function play(number: number): void {
+  if (number !== chosen) {
+    const { title, about } = situations.find((each) => each.number === number)!;
+    one("#title").textContent = title;
+    one("#about").textContent = about;
+    if (!calm) one(".now > div").animate([{ opacity: 0, translate: "0 8px" }, {}], { duration: 260, easing: "ease-out" });
+    one(".purse").classList.remove("fresh");
+  }
   begun = true;
   chosen = number;
-  const { title, about } = situations.find((each) => each.number === number)!;
-  one("#title").textContent = title;
-  one("#about").textContent = about;
   for (const ticket of all<HTMLButtonElement>(".ticket")) {
     const picked = Number(ticket.dataset.play) === number;
     ticket.setAttribute("aria-pressed", String(picked));
@@ -100,11 +103,11 @@ for (const button of all<HTMLButtonElement>("[data-play]")) {
   button.addEventListener("click", () => {
     play(button.dataset.play === "again" ? chosen : Number(button.dataset.play));
     if (!button.closest(".leather")) one("#try").scrollIntoView();
+    if (button.matches(".no") && !calm) one(".needle").animate([{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }], { duration: 500, easing: "ease-in-out" });
   });
 }
 
 // Open both guestbooks once the page itself is there, so that they are ready when someone looks.
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const open = () => {
   if (!begun) for (const version of VERSIONS) load(version);
 };
@@ -140,26 +143,11 @@ habits.forEach((tab, index) =>
   }),
 );
 light(Number(habits[0]!.dataset.count));
-
-// --- Copying the command ---
-
-for (const button of all<HTMLButtonElement>("[data-copy]")) {
-  const label = one("span", button);
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.copy!);
-      label.textContent = "Copied";
-    } catch {
-      getSelection()?.selectAllChildren(one("code", button.parentElement!));
-      label.textContent = "Selected";
-    }
-    setTimeout(() => (label.textContent = "Copy"), 2_000);
-  });
-}
+comeOut(".crowd, .wallets, .papers");
 
 // --- The thread from “No” to its card ---
 
-const pathOfThread = one<SVGPathElement>(".thread path");
+const threads = all<SVGPathElement>(".thread path"); // the stitches, and the needle that uncovers them
 
 function sew(): void {
   const origin = one("main").getBoundingClientRect();
@@ -170,19 +158,18 @@ function sew(): void {
   const to = { x: card.left + card.width * 0.62 - origin.x, y: row.top + 4 - origin.y };
   const fits = to.x > from.x + 20 && to.y > from.y + 20;
   const swing = (to.y - from.y) * 0.9;
-  pathOfThread.setAttribute("d", fits ? `M${from.x} ${from.y}C${from.x + 10} ${from.y + swing} ${to.x} ${from.y - swing * 0.3} ${to.x} ${to.y}` : "");
+  const path = fits ? `M${from.x} ${from.y}C${from.x + 10} ${from.y + swing} ${to.x} ${from.y - swing * 0.3} ${to.x} ${to.y}` : "";
+  for (const thread of threads) thread.setAttribute("d", path);
 }
 document.fonts.ready.then(sew);
 addEventListener("resize", sew);
 
-// --- The header ---
+// --- The place in the header ---
 
-const top = one(".top");
-const links = all<HTMLAnchorElement>(".top nav a");
+const links = all<HTMLAnchorElement>(".top nav a[href^='#']");
 const places = links.map((link) => one(link.hash));
 
 function lookAround(): void {
-  top.classList.toggle("down", scrollY > 24);
   const line = innerHeight * 0.42;
   const current = places.findLastIndex((place) => place.getBoundingClientRect().top < line);
   const past = one("#start").getBoundingClientRect().top < line;

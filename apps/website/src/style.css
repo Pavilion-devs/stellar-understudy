@@ -1,4 +1,5 @@
 @import "../../../packages/understudy/ui/base.css";
+@import "./motion.css";
 
 :root {
   --sky-top: #8fbdf1;
@@ -125,6 +126,7 @@ main {
   border-radius: var(--pill);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: background 0.2s, color 0.2s;
 }
 .top nav a:hover {
@@ -210,9 +212,15 @@ h1 {
   pointer-events: none;
   fill: none;
   stroke: #fff;
+}
+.thread .stitch {
   stroke-width: 3.4;
   stroke-dasharray: 12 10;
   stroke-linecap: round;
+}
+.thread .needle { /* only what it has passed over can be seen */
+  stroke-width: 14;
+  stroke-dasharray: 1 2;
 }
 
 /* --- The big wallet, with the seven situations sticking out of it --- */
@@ -835,10 +843,15 @@ footer p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 820px) {
-  .top nav {
+@media (max-width: 900px) {
+  .top nav a:not(.always) {
     display: none;
   }
+  .top nav {
+    margin-left: auto;
+  }
+}
+@media (max-width: 820px) {
   .pitch, .booths, .see > .words, .start > .words, .questions dl {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -871,6 +884,24 @@ footer p {
   }
   .cloud.two, .cloud.four {
     display: none;
+  }
+  .top {
+    gap: 6px;
+    padding: 10px 10px 10px 14px;
+  }
+  .top nav, .top.down nav {
+    padding: 0;
+    background: none;
+  }
+  .top nav a {
+    padding: 0 14px;
+  }
+  .top nav a[aria-current], .top.down nav a[aria-current] {
+    background: var(--round);
+    color: var(--text);
+  }
+  .top .go {
+    padding: 0 20px;
   }
   .pitch .command {
     justify-self: stretch;
@@ -926,6 +957,15 @@ footer p {
   }
   .tongue {
     display: none;
+  }
+}
+@media (max-width: 380px) {
+  .top .brand {
+    gap: 8px;
+    font-size: 1.15rem;
+  }
+  .pitch .command code {
+    font-size: 0.84rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

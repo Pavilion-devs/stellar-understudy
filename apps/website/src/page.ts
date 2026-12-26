@@ -1,27 +1,16 @@
 // Everything the website says, as HTML. The build writes it into index.html and 404.html.
-import { starterFiles } from "../../../packages/understudy/src/app/starter.js";
 import { html, Html } from "../../../packages/understudy/ui/html.js";
-import { icon, LOGO } from "../../../packages/understudy/ui/icons.js";
+import { icon } from "../../../packages/understudy/ui/icons.js";
 import { PICTURES, PIECES } from "../../../packages/understudy/ui/pictures.js";
 import { cloud, mixed, small, stitches } from "./art.js";
 import { CARDS, HABITS, PROJECTS, WALLETS } from "./facts.js";
+import { coloured, copyable, footer, header, TEA_SHOP } from "./frame.js";
 import type { Version } from "./house.js";
 
-const COMMAND = "npx stellar-understudy";
-
-const copyable = (place: string) =>
-  html`<div class="command ${place}"><code>${COMMAND}</code><button class="go" type="button" data-copy="${COMMAND}">${icon("copy")}<span>Copy</span></button></div>`;
-
-const header = html`<header class="top" id="top">
-  <a class="brand" href="#top">${LOGO}<span>Understudy</span></a>
-  <nav aria-label="Sections">
-    <a href="#try">Try it</a><a href="#why">Why</a><a href="#see">What you see</a><a href="#wallets">Wallets</a>
-  </nav>
-  <a class="go dark" href="#start">Start</a>
-</header>`;
+const inWords = (text: string) => text.split(" ").map((word, index) => html`<span class="word" style="--nth:${index}">${word}</span> `);
 
 const hero = html`<section class="hero">
-  <h1>Your app works until the wallet says <button class="no" type="button" data-play="3" aria-describedby="no-does">No</button></h1>
+  <h1>${inWords("Your app works until the wallet says")}<button class="no" type="button" data-play="3" aria-describedby="no-does">No</button></h1>
   <span class="unseen" id="no-does">Plays a wallet that refuses, further down</span>
   <div class="pitch">
     <p>Understudy is a pretend Stellar wallet for your tests. It refuses, stalls and switches accounts when you tell it to, so you see what your app does before your users do.</p>
@@ -39,10 +28,10 @@ const guestbook = (version: Version, name: string) => html`<article class="booth
   <div class="verdict" role="status"></div>
 </article>`;
 
-const purse = html`<section class="purse" id="try" aria-label="Try it">
+const purse = html`<section class="purse fresh" id="try" aria-label="Try it">
   <div class="tickets" role="group" aria-label="What the wallet does">
     ${CARDS.map(
-      ({ number, short, art }) => html`<button class="ticket" type="button" data-play="${number}" aria-pressed="${String(number === FIRST.number)}">
+      ({ number, short, art }, index) => html`<button class="ticket" type="button" style="--nth:${index}" data-play="${number}" aria-pressed="${String(number === FIRST.number)}">
         <svg viewBox="0 0 124 64" aria-hidden="true">${art}</svg><span>${short}</span>
       </button>`,
     )}
@@ -115,20 +104,7 @@ const questions = html`<section class="questions" aria-labelledby="good-to-know"
   <dl>${QUESTIONS.map(([question, answer]) => html`<div><dt>${question}</dt><dd>${answer}</dd></div>`)}</dl>
 </section>`;
 
-/** The very test that the app writes for someone who fills in its form like this. */
-const [test, settings] = starterFiles({
-  app: "Tea shop",
-  wallets: ["freighter", "lobstr"],
-  connect: "Connect wallet",
-  picks: false,
-  sign: "Pay",
-  success: "Thank you",
-  address: "http://localhost:3000",
-  start: "npm run dev",
-});
-
-const coloured = (code: string) =>
-  new Html(html`${code}`.text.replace(/&#34;.*?&#34;/g, "<i>$&</i>").replace(/\/\/ .*/g, "<em>$&</em>"));
+const [test, settings] = TEA_SHOP;
 
 const start = html`<section class="start" id="start">
   <div class="words">
@@ -143,15 +119,10 @@ const start = html`<section class="start" id="start">
   <div class="leather blue">${stitches(40)}${copyable("main")}<span class="tongue"><i></i></span></div>
 </section>`;
 
-const footer = html`<footer>
-  <a class="brand" href="#top">${LOGO}<span>Understudy</span></a>
-  <p>An independent open-source project. Stellar, Freighter, Varial, MetaMask and LOBSTR belong to their owners, who didn’t make or approve this.</p>
-</footer>`;
-
 export const home = (): Html => html`<div class="sky">
   ${cloud("wide", "one")}${cloud("small", "two")}${cloud("small", "three")}
-  ${header}
-  <main><svg class="thread" aria-hidden="true"><path/></svg>${hero}${purse}<div class="calm">${why}${see}${wallets}${questions}</div>${cloud("wide", "four")}${cloud("small", "five")}${start}</main>
+  ${header("home")}
+  <main><svg class="thread" aria-hidden="true"><mask id="sewn"><path class="needle" pathLength="1"/></mask><path class="stitch" mask="url(#sewn)"/></svg>${hero}${purse}<div class="calm">${why}${see}${wallets}${questions}</div>${cloud("wide", "four")}${cloud("small", "five")}${start}</main>
   ${footer}
 </div>
 <script id="situations" type="application/json">${new Html(JSON.stringify(CARDS.map(({ number, title, about }) => ({ number, title, about }))))}</script>

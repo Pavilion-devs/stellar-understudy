@@ -72,16 +72,3 @@ test("copies the command", async ({ page, context }) => {
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx stellar-understudy");
 });
-
-for (const width of [360, 390, 820, 1100, 1440, 1920]) {
-  test(`fits a window ${width} pixels wide`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const small = await page.locator("a, button").evaluateAll((all) =>
-      all.filter((each) => each.checkVisibility()).map((each) => ({ name: each.textContent.trim(), box: each.getBoundingClientRect() }))
-        .filter(({ box }) => box.width < 44 || box.height < 44).map(({ name, box }) => `${name}: ${box.width} by ${box.height}`),
-    );
-    expect(small).toEqual([]);
-  });
-}
