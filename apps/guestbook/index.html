@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guestbook on Stellar</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Guestbook</h1>
+      <p>Leave a message on Stellar's test network.</p>
+
+      <p id="connect">
+        <button type="button" value="freighter">Connect Freighter</button>
+        <button type="button" value="metamask">Connect MetaMask</button>
+        <button type="button" value="lobstr">Connect LOBSTR</button>
+      </p>
+      <p id="account" hidden></p>
+
+      <form id="sign">
+        <label for="message">Your message</label>
+        <input id="message" name="message" maxlength="140" required autocomplete="off" />
+        <button type="submit" disabled>Sign the guestbook</button>
+        <button id="cancel" type="button" hidden>Cancel</button>
+      </form>
+
+      <p id="status" role="status"></p>
+
+      <h2>Latest messages</h2>
+      <ul id="entries"></ul>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+:root {
+  font: 16px/1.5 "Madefor", system-ui, sans-serif;
+  color: #262f2e;
+  background: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+h1, h2, p, ul {
+  margin: 0;
+}
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 + p {
+  color: #4d5956;
+}
+h2 {
+  margin-top: 32px;
+  font-size: 1.125rem;
+}
+button, input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #262f2e;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: #414747;
+}
+button:disabled {
+  background: #e6eaef;
+  color: #4d5956;
+  cursor: not-allowed;
+}
+#cancel {
+  background: #e6eaef;
+  color: #262f2e;
+}
+#cancel:hover {
+  background: #d9e0e7;
+}
+:focus-visible {
+  outline: 3px solid #1f4a7a;
+  outline-offset: 2px;
+}
+#connect, #account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+}
+#account::before {
+  content: "Connected as";
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+label {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #6d7a86;
+  border-radius: 12px;
+  background: #fff;
+}
+input:disabled {
+  border-color: #bccde2;
+  background: #f3f5f9;
+  color: #4d5956;
+}
+#status:not(:empty) {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #dcebfd;
+}
+#status a {
+  color: inherit;
+  font-weight: 600;
+}
+ul {
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
