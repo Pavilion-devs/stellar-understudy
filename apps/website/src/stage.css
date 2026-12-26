@@ -1,0 +1,60 @@
+@import "../../guestbook/src/style.css";
+@font-face {
+  font-family: "Madefor";
+  src: url("@fontsource-variable/wix-madefor-display/files/wix-madefor-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+
+/* The rest of the guestbook, with other people's messages and the other wallets, stays on its own site. */
+#connect button:not([value="freighter"]), h2, #entries {
+  display: none;
+}
+main {
+  padding: 16px 28px;
+}
+h1 {
+  font-size: 1.5rem;
+}
+#connect, #account, form, #status:not(:empty) {
+  margin-top: 10px;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-inline: 20px;
+  }
+  h1 + p {
+    display: none;
+  }
+}
+
+#pointer {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 30px;
+  translate: 240px 330px;
+  opacity: 0;
+  fill: #262f2e;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform-origin: 4px 4px;
+  transition: translate 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.2s, scale 0.12s;
+}
+#pointer.here {
+  opacity: 1;
+}
+#pointer.down {
+  scale: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #pointer {
+    transition: none;
+  }
+}

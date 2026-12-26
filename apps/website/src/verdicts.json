@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-26T16:45:48.093Z",
+  "careless": {
+    "1": {
+      "status": "pass",
+      "reasons": [
+        "The app told the user it worked."
+      ]
+    },
+    "2": {
+      "status": "fail",
+      "reasons": [
+        "The page said nothing after the user refused.",
+        "The app hit an error it doesn’t handle."
+      ]
+    },
+    "3": {
+      "status": "fail",
+      "reasons": [
+        "The user can’t try again: the button to sign never came back."
+      ]
+    },
+    "4": {
+      "status": "fail",
+      "reasons": [
+        "The page said nothing, so the user can’t know the network is wrong."
+      ]
+    },
+    "5": {
+      "status": "fail",
+      "reasons": [
+        "After 20 seconds the page was still waiting, with no way to cancel. Nothing else on it worked either."
+      ]
+    },
+    "6": {
+      "status": "fail",
+      "reasons": [
+        "The page said nothing, so the user can’t know the account is empty."
+      ]
+    },
+    "7": {
+      "status": "fail",
+      "reasons": [
+        "The app kept using the account the user had left, and asked the wallet to sign for it."
+      ]
+    }
+  },
+  "careful": {
+    "1": {
+      "status": "pass",
+      "reasons": [
+        "The app told the user it worked."
+      ]
+    },
+    "2": {
+      "status": "pass",
+      "reasons": [
+        "The page told the user: “Your wallet was not connected. You can try again.”"
+      ]
+    },
+    "3": {
+      "status": "pass",
+      "reasons": [
+        "The page told the user: “You declined in your wallet, so nothing was signed. You can try again.”"
+      ]
+    },
+    "4": {
+      "status": "pass",
+      "reasons": [
+        "The page told the user: “This guestbook is on Stellar's test network and your wallet is on another one. Change its network, or use another wallet.”"
+      ]
+    },
+    "5": {
+      "status": "pass",
+      "reasons": [
+        "The user can back out by pressing “Cancel”."
+      ]
+    },
+    "6": {
+      "status": "pass",
+      "reasons": [
+        "The page told the user: “This account is new and has no XLM yet. Get free test XLM, then sign again.”"
+      ]
+    },
+    "7": {
+      "status": "pass",
+      "reasons": [
+        "It asked the user to connect again."
+      ]
+    }
+  }
+}
