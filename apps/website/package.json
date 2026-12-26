@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "docs": "npm run build && node -e \"fs.copyFileSync('dist/docs.md', '../../packages/understudy/DOCS.md')\"",
     "test": "playwright test"
   },
   "dependencies": {

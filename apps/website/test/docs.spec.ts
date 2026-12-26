@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { SITUATIONS } from "../../../packages/understudy/src/rehearsal/situations.js";
 
@@ -46,4 +47,9 @@ test("copies the whole page as Markdown", async ({ page, context }) => {
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   for (const title of await page.getByRole("heading", { level: 2 }).allTextContents()) expect(copied).toContain(`## ${title}\n`);
   for (const { title, helps } of SITUATIONS) expect(copied).toMatch(new RegExp(`${title}[^#]+${helps.slice(0, 20)}`));
+});
+
+test("the copy inside the package says the same", async ({ request }) => {
+  const copy = readFileSync(new URL("../../../packages/understudy/DOCS.md", import.meta.url), "utf8");
+  expect(copy, "Run `npm run docs` to write it again.").toBe(await (await request.get("/docs.md")).text());
 });

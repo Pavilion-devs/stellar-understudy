@@ -7,9 +7,16 @@ import { SECTIONS } from "./sections.js";
 
 const TITLE = "How to use Understudy";
 
-/** The same words for a coding agent, or for anyone who likes them plain. */
-export const docsAsMarkdown = (): string =>
-  [`# ${TITLE}`, "Understudy (`stellar-understudy` on npm) is a pretend Stellar wallet for Playwright tests. It refuses, stalls and switches accounts when you tell it to.", ...SECTIONS.flatMap(({ title, blocks }) => [`## ${title}`, ...blocks.map(toMarkdown)])].join("\n\n") + "\n";
+const ABOUT = "Understudy (`stellar-understudy` on npm) is a pretend Stellar wallet for Playwright tests. It refuses, stalls and switches accounts when you tell it to.";
+
+/** The same words for a coding agent, or for anyone who likes them plain. The package carries a copy, in DOCS.md. */
+export const docsAsMarkdown = (): string => {
+  const text = [`# ${TITLE}`, ABOUT, ...SECTIONS.flatMap(({ title, blocks }) => [`## ${title}`, ...blocks.map(toMarkdown)])].join("\n\n");
+  return `${SECTIONS.reduce((words, { id, title }) => words.replaceAll(`](#${id})`, `](#${anchor(title)})`), text)}\n`;
+};
+
+/** Where GitHub puts a heading. */
+const anchor = (title: string) => title.toLowerCase().replace(/[^\w -]/g, "").replaceAll(" ", "-");
 
 export const docs = (): Html => html`<div class="sky docs">
   ${cloud("wide", "one")}${cloud("small", "two")}

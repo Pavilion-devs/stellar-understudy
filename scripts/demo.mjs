@@ -1,20 +1,38 @@
-// Plays the seven situations against both guestbooks with every wallet, checks that
-// each got the grades it deserves, and opens the dashboard. With CI=1 it stops after the check.
+// Fetches what is missing, plays the seven situations against both guestbooks with every wallet,
+// checks that each got the grades it deserves, and opens the dashboard. With CI=1 it stops after the check.
+// It runs before anything is installed, so it uses nothing but Node.
 import { spawnSync } from "node:child_process";
-import { readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const report = fileURLToPath(new URL("../apps/guestbook/understudy-report/", import.meta.url));
 
 const run = (command) => spawnSync(command, { cwd: root, stdio: "inherit", shell: true }).status === 0;
+const must = (command, problem) => {
+  if (!run(command)) stop(problem);
+};
+const stop = (problem) => {
+  console.error(`\n${problem}`);
+  process.exit(1);
+};
 
-rmSync(report, { recursive: true, force: true });
-if (!run("npm run build --silent --workspace stellar-understudy")) process.exit(1);
-console.log("\nPlaying up to seven situations against two guestbooks, with three wallets, on Stellar's test network.");
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 22 || (major === 22 && minor < 12)) stop(`This needs Node 22.12 or newer, and you have ${process.versions.node}.`);
+
+if (!existsSync(`${root}node_modules/.package-lock.json`)) {
+  console.log("The first time, this fetches its packages and a browser of its own. That is about 350 MB.\n");
+  must("npm ci --no-audit --no-fund", "The packages could not be installed. Are you online?");
+}
+must("npx playwright install chromium", "Playwright’s browser could not be installed. Are you online?");
+must("npm run build --silent --workspace stellar-understudy", "Understudy could not be built.");
+
+console.log("\nPlaying up to seven situations against two guestbooks, with three wallets, on Stellar’s test network.");
 console.log("This takes about a minute.\n");
+rmSync(report, { recursive: true, force: true });
 // The careless guestbook is meant to fail, so ignore the exit code and look at the grades below.
 run("npm test --silent --workspace guestbook -- --reporter=stellar-understudy/reporter");
+if (!existsSync(`${report}report.json`)) stop("The rehearsal stopped before it could write its results.");
 
 const results = JSON.parse(readFileSync(`${report}report.json`, "utf8"));
 /** The situations that can happen with each wallet. */

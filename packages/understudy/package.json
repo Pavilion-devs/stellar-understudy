@@ -1,9 +1,26 @@
 {
   "name": "stellar-understudy",
-  "version": "0.0.0",
-  "description": "Stand-in Stellar wallets for Playwright tests, including the ways real users and wallets misbehave.",
+  "version": "0.1.0",
+  "description": "Pretend Stellar wallets for Playwright tests. They refuse, stall and switch accounts on command, so you can see how your app copes.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pavilion-devs/stellar-understudy.git",
+    "directory": "packages/understudy"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "wallet",
+    "freighter",
+    "varial",
+    "lobstr",
+    "metamask",
+    "playwright",
+    "testing",
+    "e2e"
+  ],
   "engines": {
     "node": ">=22.12"
   },
@@ -21,11 +38,13 @@
     "stellar-understudy": "dist/app/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "DOCS.md"
   ],
   "scripts": {
     "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p . && tsc -p ui && node ui/build.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
