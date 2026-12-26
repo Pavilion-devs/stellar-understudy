@@ -1,0 +1,403 @@
+/* What the app and the website share: fonts, colours, sizes and the smallest pieces. */
+@font-face {
+  font-family: "Madefor";
+  src: url("@fontsource-variable/wix-madefor-display/files/wix-madefor-display-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hyperlegible Mono";
+  src: url("@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Every pair of text and background below has at least 4.5 to 1 contrast. */
+:root {
+  --text: #262f2e;
+  --text-soft: #4d5956;
+  --ink: #2b2f2f;
+  --ink-hover: #414747;
+  --on-ink: #fff;
+  --on-ink-soft: #d5dcdc;
+  --accent: #d4ee24;
+  --accent-hover: #c5df12;
+  --accent-press: #b5ce08;
+
+  --sky: #a9d3fb;
+  --panel-top: #cae0ff;
+  --panel-middle: #f0f5ff;
+  --panel-bottom: #e5f0ff;
+  --surface: #fff;
+  --surface-soft: #f3f5f9;
+  --surface-side: #f1f5ee;
+  --surface-grey: #edeff1;
+  --surface-blue: #dcebfd;
+  --veil: rgb(255 255 255 / 0.62);
+  --round: #e9edf1;
+  --round-press: #d9e0e7;
+  --line: #bccde2;
+  --line-strong: #6d7a86;
+
+  --good: #3c5a06;
+  --good-bg: #e3f0c9;
+  --bad: #9c1820;
+  --bad-bg: #f9d5d5;
+  --look: #695006;
+  --look-bg: #f9edc6;
+  --busy: #1f4a7a;
+  --busy-bg: #cfe3fb;
+  --off: #4d5956;
+  --off-bg: #e6eaef;
+
+  --near: 0 1px 3px rgb(38 47 46 / 0.12);
+  --far: 0 10px 28px rgb(38 47 46 / 0.14);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --small: 16px;
+  --medium: 24px;
+  --large: 32px;
+  --pill: 999px;
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+
+  font: 16px/1.5 "Madefor", system-ui, sans-serif;
+  letter-spacing: 0.005em;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(10px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--sky) url("./sky.webp") center / cover fixed;
+}
+h1, h2, p, ul, ol, dl, dd, pre, fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul, ol {
+  list-style: none;
+}
+h1, h2 {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+p {
+  text-wrap: pretty;
+}
+h1, h2, p, b, li, small, th, .name {
+  overflow-wrap: anywhere; /* some names have no spaces to break at */
+}
+b {
+  font-weight: 600;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+button, select, input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+svg {
+  display: block;
+  flex: none;
+}
+code, pre {
+  font-family: "Hyperlegible Mono", ui-monospace, monospace;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--accent);
+}
+.ic {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spin {
+  animation: spin 1.1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.soft {
+  color: var(--text-soft);
+}
+.small, small {
+  font-size: 0.875rem;
+}
+
+.brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 44px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* --- Things to press --- */
+
+.round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--round);
+  transition: background 0.2s;
+}
+.round:hover {
+  background: var(--surface);
+}
+.round:active {
+  background: var(--round-press);
+}
+.round.white {
+  background: var(--surface);
+}
+.round.white:hover {
+  background: var(--round);
+}
+.round:disabled {
+  color: #8b959e;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s5);
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.go:hover {
+  background: var(--accent-hover);
+}
+.go:active {
+  background: var(--accent-press);
+}
+.go.dark {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.go.dark:hover {
+  background: var(--ink-hover);
+}
+.go:disabled {
+  background: var(--off-bg);
+  color: var(--off);
+}
+.quiet {
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border-radius: var(--pill);
+  background: var(--round);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.quiet:hover {
+  background: var(--round-press);
+}
+.going {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--pill);
+  background: var(--veil);
+}
+.tabs > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border-radius: var(--pill);
+  color: var(--text-soft);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.tabs > *:hover {
+  color: var(--text);
+}
+.tabs > [aria-pressed="true"], .tabs > [aria-current] {
+  background: var(--surface);
+  color: var(--text);
+}
+.tabs.grey {
+  align-self: start;
+  background: var(--surface-soft);
+}
+.tabs.grey > [aria-current] {
+  box-shadow: var(--near);
+}
+.picker {
+  position: relative;
+}
+.picker select {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 44px 0 var(--s4);
+  border: 0;
+  border-radius: var(--small);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.picker .ic {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  pointer-events: none;
+}
+
+/* --- How it went. Always an icon and words, never colour alone. --- */
+
+.chip {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px 0 10px;
+  border-radius: var(--pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.chip .ic {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.1;
+}
+a.chip {
+  min-height: 44px;
+  transition: box-shadow 0.2s;
+}
+a.chip.skipped, a.chip.waiting {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+a.chip:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.mark {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.mark .ic {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+.chip.pass, .mark.pass {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.chip.fail, .mark.fail, .chip.error, .mark.error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.chip.look, .mark.look {
+  background: var(--look-bg);
+  color: var(--look);
+}
+.chip.playing, .mark.playing {
+  background: var(--busy-bg);
+  color: var(--busy);
+}
+.mark.skipped, .mark.waiting {
+  background: var(--off-bg);
+  color: var(--off);
+}
+.chip.skipped, .chip.waiting {
+  padding-left: 0;
+  color: var(--off);
+  font-weight: 400;
+}
+
+/* --- Our pictures --- */
+
+.drawing {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.drawing .inside {
+  transition: transform 0.3s var(--ease);
+}

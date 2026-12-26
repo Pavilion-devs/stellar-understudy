@@ -1,0 +1,49 @@
+{
+  "name": "stellar-understudy",
+  "version": "0.0.0",
+  "description": "Stand-in Stellar wallets for Playwright tests, including the ways real users and wallets misbehave.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/report/reporter.d.ts",
+      "default": "./dist/report/reporter.js"
+    }
+  },
+  "bin": {
+    "stellar-understudy": "dist/app/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p . && tsc -p ui && node ui/build.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.60"
+  },
+  "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^6.0.0",
+    "@fontsource-variable/wix-madefor-display": "^6.0.0",
+    "@lobstrco/signer-extension-api": "3.0.0",
+    "@metamask/connect-stellar": "0.3.0",
+    "@playwright/test": "1.65.2",
+    "@stellar/freighter-api": "6.0.2",
+    "@stellar/varial-sdk": "7.0.0",
+    "@types/node": "^22",
+    "esbuild": "^0.28.2",
+    "lobstr-api-v2": "npm:@lobstrco/signer-extension-api@2.0.0",
+    "typescript": "^7.1.2"
+  }
+}

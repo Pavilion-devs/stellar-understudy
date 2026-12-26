@@ -1,0 +1,21 @@
+{
+  "name": "understudy-workspace",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "website": "npm run dev --workspace website",
+    "test": "npm run build --workspace stellar-understudy && npm test --workspace stellar-understudy",
+    "build:contract": "stellar contract build --package guestbook --locked",
+    "deploy": "npm run build:contract && node scripts/deploy.mjs",
+    "test:contract": "cargo test -p guestbook"
+  }
+}
