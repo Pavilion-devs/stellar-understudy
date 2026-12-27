@@ -7,24 +7,15 @@ comeOut(".scene");
 const copyPage = one<HTMLButtonElement>("[data-copy-page]");
 copyPage.addEventListener("click", async () => {
   const address = copyPage.dataset.copyPage!;
-  const text = fetch(address).then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.statusText))));
+  // Safari only allows this when the clipboard is asked first and the text comes after.
+  const text = fetch(address).then((response) => (response.ok ? response.blob() : Promise.reject(new Error(response.statusText))));
   try {
-    await copy(text);
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((blob) => new Blob([blob], { type: "text/plain" })) })]);
     answer(copyPage, "Copied");
   } catch {
     location.assign(address); // then it can be copied from there
   }
 });
-
-async function copy(text: Promise<string>): Promise<void> {
-  try {
-    // Safari only allows this when the clipboard is asked first and the text comes after.
-    const later = text.then((words) => new Blob([words], { type: "text/plain" }));
-    await navigator.clipboard.write([new ClipboardItem({ "text/plain": later })]);
-  } catch {
-    await navigator.clipboard.writeText(await text); // the way Firefox likes it
-  }
-}
 
 // --- The list of contents: where you are, and on a phone something to open ---
 
