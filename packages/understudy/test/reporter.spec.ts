@@ -16,14 +16,17 @@ interface Attempt {
   result?: Result;
   screenshot?: Buffer;
   status?: TestResult["status"];
+  /** What Playwright says when it stopped the test itself. */
+  error?: string;
 }
 
 /** One test as Playwright describes it, after each of these attempts. */
 const performed = (about: Partial<Billing>, ...attempts: Attempt[]) =>
   ({
     annotations: [{ type: ANNOTATION, description: JSON.stringify({ ...billing, ...about }) }],
-    results: attempts.map(({ result, screenshot, status = "passed" }) => ({
+    results: attempts.map(({ result, screenshot, status = "passed", error }) => ({
       status,
+      ...(error && { error: { message: error } }),
       attachments: [
         ...(result ? [{ name: RESULT_ATTACHMENT, contentType: "application/json", body: Buffer.from(JSON.stringify(result)) }] : []),
         ...(screenshot ? [{ name: SCREENSHOT_ATTACHMENT, contentType: "image/png", body: screenshot }] : []),
@@ -129,4 +132,24 @@ test("what someone stopped halfway leaves no trace", async () => {
   const skipped: Result = { status: "skipped", checks: [], said: [], reason: "Not with this wallet." };
   const { runs } = await report(performed({}, { status: "interrupted" }), performed({ number: 2 }, { result: skipped }));
   expect(runs).toEqual([]);
+});
+
+test("a browser that can't start is explained once, in one line", async () => {
+  const printed: string[] = [];
+  const { log } = console;
+  console.log = (text: string) => printed.push(text);
+  try {
+    for (const [error, advice] of [
+      ["browserType.launch: Executable doesn't exist at /somewhere", "npx playwright install chromium"],
+      ["browserType.launch: closed\nBrowser logs:\n<launching> chrome\nerror while loading shared libraries: libglib-2.0.so.0", "npx playwright install --with-deps chromium"],
+    ] as const) {
+      const attempt: Attempt = { status: "failed", error };
+      const { data } = await report(performed({}, attempt), performed({ number: 2 }, attempt));
+      expect(data[0].reason).toContain(`Run: ${advice}`);
+      expect(printed.join("\n").split(advice)).toHaveLength(2);
+      printed.length = 0;
+    }
+  } finally {
+    console.log = log;
+  }
 });

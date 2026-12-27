@@ -6,7 +6,7 @@ A pretend Stellar wallet for your tests. It refuses, stays silent, sits on the w
 
 Most apps are only tried with a wallet that says yes. Real people say no, walk away, or arrive with an empty account. Understudy plays those people in a real browser, against your real app, on Stellar’s test network.
 
-## See it run
+## How to run it
 
 You need [Node.js](https://nodejs.org) 22.12 or newer. You don’t need a wallet, an account or a key.
 
@@ -21,6 +21,8 @@ The first time, this downloads about 350 MB: the packages, and a browser of its 
 1. It plays seven situations, with three wallets, against two versions of a small guestbook. The careless version only works when nothing goes wrong. The careful one copes with everything.
 2. It checks every result against what it should be, and tells you in the terminal whether they all match.
 3. It opens the results in your browser, at `http://localhost:4400`. Press Ctrl+C in the terminal when you are done.
+
+![The results page. On the left the problems to fix, in the middle what the user did, what Freighter told the page and what usually helps, and on the right what the user saw.](apps/website/public/pictures/results.webp)
 
 To press the buttons yourself, run `npm run website` and open the address it prints. The website plays the same situations on the page, and the docs are there too.
 
@@ -80,7 +82,7 @@ Freighter has been called Varial since October 2026. Both names work.
 
 The guestbook is a small contract, written in Rust, that anyone can sign.
 
-| | |
+| What | On the explorer |
 | --- | --- |
 | Contract | [`CAW6ZZC5HC3NFERJLEP73AXF3NECTYD5SQTYEV6B2QN3WJVCD54DGX2T`](https://stellar.expert/explorer/testnet/contract/CAW6ZZC5HC3NFERJLEP73AXF3NECTYD5SQTYEV6B2QN3WJVCD54DGX2T) |
 | Put there by | [`5e83060c…`](https://stellar.expert/explorer/testnet/tx/5e83060c42a5992450ed24e3ca5a579b7ab426d3c784e28b38a06ec43598a86b) |

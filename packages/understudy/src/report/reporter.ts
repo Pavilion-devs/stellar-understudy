@@ -56,7 +56,9 @@ export default class ReportCard implements Reporter {
   }
 
   onError(error: TestError): void {
-    if (this.#live) tell({ is: "trouble", message: readable(error.message ?? error.value ?? "Playwright stopped.") });
+    const message = readable(error.message ?? error.value ?? "Playwright stopped.");
+    if (this.#live) tell({ is: "trouble", message });
+    else if (this.#alone) console.error(message); // nobody else would say it
   }
 
   async onTestEnd(test: TestCase, { status }: TestResult): Promise<void> {
@@ -121,6 +123,7 @@ function whyStopped({ error }: TestResult): string {
   const message = error?.message && readable(error.message);
   if (!message) return "The test was stopped before it could finish.";
   if (message.includes("Executable doesn't exist")) return "Playwright’s browser isn’t installed yet. Run: npx playwright install chromium";
+  if (/shared libraries|missing dependencies/.test(message)) return "Playwright’s browser needs a few things this computer doesn’t have. Run: npx playwright install --with-deps chromium";
   return `The test was stopped before it could finish. ${message}`;
 }
 
@@ -128,6 +131,11 @@ function summary(entries: Entry[]): string {
   const lines = [""];
   for (const { heading, played, skipped } of performances(entries)) {
     lines.push(heading);
+    const [first] = played;
+    if (first?.status === "error" && played.length > 1 && played.every(({ reason }) => reason === first.reason)) {
+      lines.push(`  ${MARKS.error} None of them could be played. ${first.reason}`, "");
+      continue;
+    }
     for (const { status, number, title, checks, reason } of played) {
       lines.push(`  ${MARKS[status]} ${number}. ${title}`);
       const notes = checks.filter((check) => check.grade !== "pass").map((check) => check.text);

@@ -2,6 +2,7 @@ import { test } from "@playwright/test";
 import { NETWORKS } from "../networks.js";
 import { WALLETS, understudy } from "../understudy.js";
 import { HAND, playByHand } from "./by-hand.js";
+import { toCallerOf } from "./caller.js";
 import { ANNOTATION, NotPlayed, RESULT_ATTACHMENT, SCREENSHOT_ATTACHMENT, TAG, orSkip, overall, readable, type Billing, type Result } from "./result.js";
 import type { Script } from "./script.js";
 import { SITUATIONS } from "./situations.js";
@@ -24,13 +25,14 @@ import { tellStory } from "./story.js";
 export function rehearse(app: string, script: Script): void {
   const { wallet: walletName = "freighter" } = script;
   const { name, note, notPlayed, refusal } = WALLETS[walletName];
+  const moved = toCallerOf(rehearse);
 
-  test.describe(`${app} with ${name}`, () => {
+  moved(test.describe)(`${app} with ${name}`, () => {
     for (const { number, title, about, helps, funded, play } of SITUATIONS) {
       const billing: Billing = { app, wallet: name, number, title, about, helps, ...(note && { note }), ...(notPlayed?.[number] && { notPlayed: notPlayed[number] }) };
       const annotation = { type: ANNOTATION, description: JSON.stringify(billing) };
 
-      test(`${number}. ${title}`, { annotation, tag: TAG }, async ({ page }, testInfo) => {
+      moved(test)(`${number}. ${title}`, { annotation, tag: TAG }, async ({ page }, testInfo) => {
         const wallet = await understudy(page, { wallet: walletName });
         const door = process.env[HAND];
         if (door) {
