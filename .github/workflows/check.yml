@@ -10,11 +10,12 @@ permissions:
 
 jobs:
   # What the README promises: one command, on a machine that has never seen this project.
+  # Every branch tries it on Linux, and main also on a Mac and on Windows.
   demo:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.ref == 'refs/heads/main' && '["ubuntu-latest", "macos-latest", "windows-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:

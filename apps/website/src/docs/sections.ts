@@ -200,6 +200,7 @@ export const SECTIONS: Section[] = [
           ["The app never told the user it worked", "Check that `success` names something the page really shows, and give it words that aren’t there from the start."],
           ["A clear message still gets “Please look” or “Failed”", "Your app may use words we don’t know. Add them under [`words`](#test)."],
           ["Playwright’s browser isn’t installed yet", "Run `npx playwright install chromium`."],
+          ["Playwright’s browser needs a few things this computer doesn’t have", "This happens on Linux. Run `npx playwright install --with-deps chromium`."],
           ["Stellar’s test network isn’t available right now", "Your app is fine. The free test network is sometimes busy or being reset, so try again in a few minutes."],
         ],
       },

@@ -16,7 +16,7 @@ cd stellar-understudy
 npm run demo
 ```
 
-The first time, this downloads about 350 MB: the packages, and a browser of its own. After that it takes about a minute.
+The first time, this downloads about 350 MB: the packages, and a browser of its own. After that it takes about a minute. On Linux, that browser may need a few system libraries, and then the demo tells you how to add them.
 
 1. It plays seven situations, with three wallets, against two versions of a small guestbook. The careless version only works when nothing goes wrong. The careful one copes with everything.
 2. It checks every result against what it should be, and tells you in the terminal whether they all match.

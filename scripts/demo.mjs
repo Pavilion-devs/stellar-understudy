@@ -39,6 +39,9 @@ const results = JSON.parse(readFileSync(`${report}report.json`, "utf8"));
 const PLAYED = { Freighter: [1, 2, 3, 4, 5, 6, 7], MetaMask: [2, 4], LOBSTR: [1, 2, 3, 5, 6] };
 const EXPECTED = 2 * 3 * 7;
 
+const [{ reason: problem } = {}] = results;
+if (problem && results.every(({ status, reason }) => status === "error" && reason === problem)) stop(problem);
+
 const surprises = results.filter(({ app, wallet, number, status }) => {
   if (!PLAYED[wallet].includes(number)) return status !== "skipped";
   return status !== (app.startsWith("Careless") && number > 1 ? "fail" : "pass");
