@@ -168,7 +168,7 @@ test.describe("3. the user refuses to sign", () => {
       page,
       3,
       ({ wallet, connect, pay, sign, say }) => {
-        // Like Stellar Laboratory, where a transaction is simulated before it is signed.
+        // Some apps simulate a transaction before it is signed.
         const simulate = document.body.appendChild(Object.assign(document.createElement("button"), { textContent: "Simulate" }));
         connect.onclick = async () => {
           const { address } = await wallet.requestAccess();
