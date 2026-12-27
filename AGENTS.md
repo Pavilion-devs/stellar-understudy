@@ -11,7 +11,7 @@ Run them from the top folder. `npm run demo` also installs everything the first 
 | Command | What it does |
 | --- | --- |
 | `npm run demo` | Plays both guestbooks, checks all 42 results, opens them. With `CI=1` it stops after the check. |
-| `npm test` | Builds the package and tests it. About a minute, and it needs the internet. |
+| `npm test` | Builds the package and tests it. It takes a minute or two and needs the internet. |
 | `npm run test:website` | Builds the website and tests it. |
 | `npm run test:contract` | Tests the contract. Needs [Rust](https://rustup.rs). |
 | `npm run website` | Serves the website and the docs while you change them. |
