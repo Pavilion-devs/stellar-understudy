@@ -62,6 +62,12 @@ test("guesses how an app starts, and sees what is missing", async () => {
   expect((await describe(folder)).needs.start).toBe("");
 });
 
+test("the test we write finds Freighter in a list of wallets under either of its names", () => {
+  const answers = { app: "Shop", connect: "Connect", sign: "Pay", success: "Paid", address: "http://localhost:3000", start: "" };
+  const [test] = starterFiles({ ...answers, wallets: ["freighter", "lobstr"], picks: true });
+  expect(test!.text).toContain('  freighter: /Freighter|Varial/i,\n  lobstr: "LOBSTR",');
+});
+
 test("one situation is picked without picking others", () => {
   const picks = (title: string, ...wanted: Parameters<typeof patternFor>) => new RegExp(patternFor(...wanted)).test(`shop.understudy.ts ${title} @understudy`);
   const wanted = { app: "Shop (new)", wallet: "Freighter", number: 2 };

@@ -60,7 +60,7 @@ rehearse("Tea shop", {
     button: (page) => page.getByRole("button", { name: "Connect wallet" }),
     steps: async (page) => {
       await page.getByRole("button", { name: "Connect wallet" }).click();
-      await page.getByRole("button", { name: "Freighter" }).click();
+      await page.getByRole("button", { name: /Freighter|Varial/ }).click();
     },
   },
   sign: {
@@ -282,7 +282,7 @@ Run `npx stellar-understudy` in your app’s folder. It takes three options.
 
 - We could not find the button to connect: The name in your test has to match what the page shows. The message lists the buttons it did find.
 - The button to sign stayed greyed out: Your user probably fills something in first. Do that in [`steps`](#your-test).
-- The app never asked the wallet to connect: Most apps show a list of wallets first, so pick one in [`steps`](#your-test).
+- The app never asked the wallet to connect: Most apps show a list of wallets first, so pick one in [`steps`](#your-test). Newer lists say Varial where older ones say Freighter.
 - The app never told the user it worked: Check that `success` names something the page really shows, and give it words that aren’t there from the start.
 - A clear message still gets “Please look” or “Failed”: Your app may use words we don’t know. Add them under [`words`](#your-test).
 - Playwright’s browser isn’t installed yet: Run `npx playwright install chromium`.

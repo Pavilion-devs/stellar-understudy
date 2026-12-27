@@ -42,6 +42,7 @@ export const SITUATIONS: Situation[] = [
       else stage.check("fail", `The app never told the user it worked. It said: ${stage.quote}`);
 
       stage.noCrash();
+      stage.mentionOwnErrors();
       if (hash && (await landed(hash))) {
         stage.check("pass", "The transaction is on Stellar’s test network.");
         return hash;

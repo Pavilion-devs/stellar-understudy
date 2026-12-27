@@ -20,7 +20,8 @@ export interface StarterFile {
   text: string;
 }
 
-const NAMES: Record<WalletName, string> = { freighter: "Freighter", varial: "Varial", metamask: "MetaMask", lobstr: "LOBSTR" };
+/** What to look for in an app's list of wallets, as code. Freighter became Varial in October 2026, and lists use either name. */
+const LISTED: Record<WalletName, string> = { freighter: "/Freighter|Varial/i", varial: "/Freighter|Varial/i", metamask: '"MetaMask"', lobstr: '"LOBSTR"' };
 
 /** The answers end up in code, so they always go in as quoted text. */
 const quoted = (text: string) => JSON.stringify(text);
@@ -35,7 +36,7 @@ export function starterFiles(answers: Answers): StarterFile[] {
 
 function testFile({ app, wallets, connect, picks, sign, success }: Answers): string {
   const button = `page.getByRole("button", { name: ${quoted(connect)} })`;
-  const names = wallets.map((wallet) => `  ${wallet}: ${quoted(NAMES[wallet])},`).join("\n");
+  const names = wallets.map((wallet) => `  ${wallet}: ${LISTED[wallet]},`).join("\n");
   const connecting = picks
     ? `{
       button: (page) => ${button},

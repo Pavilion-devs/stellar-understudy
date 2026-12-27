@@ -68,6 +68,50 @@ test.describe("2. the user refuses to connect", () => {
   });
 });
 
+test.describe("errors the wallet has no part in", () => {
+  const polite = ({ wallet, connect, say }: Parameters<Parameters<typeof play>[2]>[0]) => {
+    connect.onclick = async () => (await wallet.requestAccess()).error && say("You declined.");
+  };
+
+  test("a page that is broken from the start still gets a fair grade", async ({ page }) => {
+    await page.addInitScript(() => void setTimeout(() => { throw new Error("tracker is not defined"); }));
+    expect(await play(page, 2, polite)).toMatchObject({ status: "pass" });
+  });
+
+  test("a file that didn’t load, now or later, isn’t held against the app", async ({ page }) => {
+    await page.addInitScript(() => void window.addEventListener("click", () => void Promise.reject(new Event("error"))));
+    expect(await play(page, 2, polite)).toMatchObject({ status: "pass" });
+  });
+
+  test("they are mentioned once, where everything goes well", async ({ page }) => {
+    await page.addInitScript(() => void setTimeout(() => { throw new Error("tracker is not defined"); }));
+    const { checks } = await play(page, 1, ({ wallet, connect, pay, sign, say }) => {
+      connect.onclick = async () => {
+        const { address } = await wallet.requestAccess();
+        pay.disabled = false;
+        pay.onclick = async () => {
+          await sign(address);
+          say("Payment sent");
+        };
+      };
+    });
+    expect(checks).toContainEqual({ grade: "look", text: "The page has an error before anybody touches it: “tracker is not defined”. The wallet has no part in it. Does it matter?" });
+    expect(checks).toContainEqual({ grade: "pass", text: "The app didn’t crash." });
+  });
+
+  test("an error that comes with the user’s answer still fails", async ({ page }) => {
+    await page.addInitScript(() => void setTimeout(() => { throw new Error("tracker is not defined"); }));
+    const { status } = await play(page, 2, ({ wallet, connect, say }) => {
+      connect.onclick = async () => {
+        if (!(await wallet.requestAccess()).error) return;
+        say("You declined.");
+        throw new Error("address is undefined");
+      };
+    });
+    expect(status).toBe("fail");
+  });
+});
+
 test.describe("3. the user refuses to sign", () => {
   test("messages in pop-ups, web components and short-lived notices all count", async ({ page, context }) => {
     const alerted = await play(page, 3, ({ wallet, connect, pay, sign }) => {

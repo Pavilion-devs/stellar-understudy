@@ -20,6 +20,9 @@ const PATIENCE = {
 /** How long a message has to stay on the page for anybody to read it, in milliseconds. */
 const READABLE = 1_000;
 
+/** All that browsers say when a script loader gives up on a file. */
+const FILE_DID_NOT_LOAD = "Event";
+
 const UNREADABLE = /\[object \w+\]|^(undefined|null|NaN)$/;
 
 /** One app, one wallet and one page, with everything a situation needs to play itself out. */
@@ -36,6 +39,8 @@ export class Stage {
   readonly pressed = new Map<Question, string>();
   #worked = new Set<Question>();
   #known = new Set<string>();
+  /** Errors the page has by itself, before its user does anything. The wallet has no part in those. */
+  #ownErrors = new Set<string>();
   /** How many calls the wallet had before the part that counts. */
   #rehearsed = 0;
   /** Puts the browser back as it was when the page first opened. */
@@ -60,6 +65,7 @@ export class Stage {
   async open(): Promise<void> {
     await this.#goToApp();
     await this.ignoreWhatIsShown();
+    for (const error of this.watch.crashes) this.#ownErrors.add(error);
 
     const cookies = await this.page.context().cookies();
     const stored = await this.page.evaluate(() => [{ ...localStorage }, { ...sessionStorage }]);
@@ -285,11 +291,19 @@ export class Stage {
   // --- Checks that several situations share ---
 
   noCrash(): void {
-    const [first] = this.watch.crashes;
+    const first = this.watch.crashes.find((error) => !this.#ownErrors.has(error) && error !== FILE_DID_NOT_LOAD);
     if (first === undefined) this.check("pass", "The app didn’t crash.");
     // Something thrown that is not an error has no message, and browsers call it "Object".
     else if (first === "Object") this.check("fail", "The app hit an error it doesn’t handle.");
     else this.check("fail", `The app hit an error it doesn’t handle: “${first}”`);
+  }
+
+  /** Worth a look once, and no reason to fail how the app treats a wallet. */
+  mentionOwnErrors(): void {
+    const [first] = new Set([...this.#ownErrors, ...this.watch.crashes.filter((error) => error === FILE_DID_NOT_LOAD)]);
+    if (first === undefined) return;
+    if (first === FILE_DID_NOT_LOAD) this.check("look", "Something the page tried to load never arrived. The wallet has no part in it. Does your app need it?");
+    else this.check("look", `The page has an error before anybody touches it: “${first}”. The wallet has no part in it. Does it matter?`);
   }
 
   async nothingSent(): Promise<void> {

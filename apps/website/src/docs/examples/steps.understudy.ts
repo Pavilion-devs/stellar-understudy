@@ -5,7 +5,7 @@ rehearse("Tea shop", {
     button: (page) => page.getByRole("button", { name: "Connect wallet" }),
     steps: async (page) => {
       await page.getByRole("button", { name: "Connect wallet" }).click();
-      await page.getByRole("button", { name: "Freighter" }).click();
+      await page.getByRole("button", { name: /Freighter|Varial/ }).click();
     },
   },
   sign: {
