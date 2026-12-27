@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HABITS } from "../src/facts.js";
+import { allowCopying, paste } from "./paste.js";
 
 /** What each guestbook should end up telling its user. The first draft mostly gets stuck. */
 const STUCK = "Check your wallet to sign.";
@@ -65,10 +66,10 @@ test("lights as many small wallets as the sentence says", async ({ page }) => {
   await expect(page.locator(".small-wallet")).toHaveCount(75);
 });
 
-test("copies the command", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("copies the command", async ({ page }) => {
+  await allowCopying(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Copy" }).first().click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx stellar-understudy");
+  expect(await paste(page)).toBe("npx stellar-understudy");
 });

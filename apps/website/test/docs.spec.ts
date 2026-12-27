@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { SITUATIONS } from "../../../packages/understudy/src/rehearsal/situations.js";
+import { allowCopying, paste } from "./paste.js";
 
 test("the header leads from the start page to the docs and back", async ({ page }) => {
   await page.goto("/");
@@ -39,12 +40,12 @@ test("every link within the docs has somewhere to go", async ({ page }) => {
   expect(lost).toEqual([]);
 });
 
-test("copies the whole page as Markdown", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("copies the whole page as Markdown", async ({ page }) => {
+  await allowCopying(page);
   await page.goto("/docs/");
   await page.getByRole("button", { name: "Copy for your agent" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const copied = await paste(page);
   for (const title of await page.getByRole("heading", { level: 2 }).allTextContents()) expect(copied).toContain(`## ${title}\n`);
   for (const { title, helps } of SITUATIONS) expect(copied).toMatch(new RegExp(`${title}[^#]+${helps.slice(0, 20)}`));
 });
