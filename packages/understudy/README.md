@@ -53,4 +53,4 @@ Everything else is in `DOCS.md`, next to this file. If a coding agent does the w
 
 It never signs for the main network, and it doesn’t replace a last check with a real wallet.
 
-[Source code and demo](https://github.com/Pavilion-devs/stellar-understudy). MIT licence.
+[Website](https://stellar-understudy.vercel.app). [Source code and demo](https://github.com/Pavilion-devs/stellar-understudy). MIT licence.

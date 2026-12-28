@@ -770,6 +770,11 @@ footer {
   margin: 0 auto;
   padding: 64px var(--edge) 48px;
 }
+footer .code {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
 footer p {
   max-width: 60ch;
   font-size: 0.94rem;
@@ -805,6 +810,9 @@ footer p {
   }
 }
 @media (max-width: 1080px) {
+  .top nav a:last-child { /* it is in the footer too */
+    display: none;
+  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -975,5 +983,32 @@ footer p {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+}
+@media (max-width: 359px) {
+  .top {
+    gap: 2px;
+    padding: 6px 6px 6px 10px;
+  }
+  .top .brand {
+    gap: 6px;
+    font-size: 1.05rem;
+  }
+  .top nav a {
+    padding: 0 8px;
+  }
+  .top .go {
+    padding: 0 14px;
+  }
+  .pitch .command {
+    gap: var(--s2);
+    padding-left: 14px;
+  }
+  .pitch .command code {
+    font-size: 0.8rem;
+  }
+  .pitch .command .go {
+    min-width: 0;
+    padding: 0 12px;
   }
 }

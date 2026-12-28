@@ -24,7 +24,7 @@ The first time, this downloads about 350 MB: the packages, and a browser of its 
 
 ![The results page. On the left the problems to fix, in the middle what the user did, what Freighter told the page and what usually helps, and on the right what the user saw.](apps/website/public/pictures/results.webp)
 
-To press the buttons yourself, run `npm run website` and open the address it prints. The website plays the same situations on the page, and the docs are there too.
+To press the buttons yourself, open **[stellar-understudy.vercel.app](https://stellar-understudy.vercel.app)**. The website plays the same situations on the page, and [the docs](https://stellar-understudy.vercel.app/docs/) are there too. To run it from this repository, use `npm run website`.
 
 ## Use it on your own app
 

@@ -4,6 +4,7 @@
   "description": "Pretend Stellar wallets for Playwright tests. They refuse, stall and switch accounts on command, so you can see how your app copes.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://stellar-understudy.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Pavilion-devs/stellar-understudy.git",
