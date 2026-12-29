@@ -44,7 +44,7 @@ export function setup(state: State, route: Route, answers: Answers, problem: str
       ${field("connect", "What does the button to connect say?")}
       <label class="tick alone-tick"><input type="checkbox" name="picks" ${answers.picks && html`checked`}>Then the user picks a wallet from a list</label>
       ${field("sign", "What does the button to sign say?", "For example “Pay” or “Swap”.")}
-      ${field("success", "What does the page show once it worked?", "For example “Payment sent”.")}
+      ${field("success", "What does the page show once it worked?", "For example “Payment sent”. Use words that only show then.")}
       ${field("address", "Where does your app run?", "", "url")}
       ${field("start", "Which command starts it?", "Leave this empty if you start it yourself.")}
       <div role="alert">${problem && html`<p class="problem">${problem}</p>`}</div>
